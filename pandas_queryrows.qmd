@@ -1,0 +1,150 @@
+# Imports
+
+
+```{python}
+import pandas as pd
+```
+
+```{python}
+yaounde = pd.read_csv("Data/yaounde_data.csv")
+```
+
+```{python}
+yao = yaounde[["age", "sex", "weight_kg", "neighborhood", "occupation", "symptoms", "is_smoker", "is_pregnant","igg_result", "igm_result"]]
+yao
+```
+# Introduce a query
+```{python}
+# Get only rows with variable sex equal to Male and no; of rows that fulfill the criterion
+yao.query("sex == 'Male'").shape[0]
+```
+
+```{python}
+# queries do not modify the original dataframe rather we create subsets.
+yao_male = yao.query("sex == 'Male'")
+yao_male
+```
+# Practice
+
+```{python}
+yao_pregnant = yao.query("is_pregnant == 'Yes'")
+yao_pregnant
+```
+# Relational operators
+
+```{python}
+yao.query("sex == 'Male'") # Equal to
+yao.query("sex != 'Male'") #Not equal
+yao.query("age >= 7").shape
+yao.query("age <= 7").shape[0]
+# isin
+yao.query("neighborhood.isin(['Briqueterie', 'Carrriere'])")
+```
+# Practice
+
+```{python}
+yao_children = yao.query("age < 18")
+yao_children
+```
+
+```{python}
+yao_Carriere_Ekoudou = yao.query("neighborhood.isin(['Carriere', 'Ekoudou'])")
+yao_Carriere_Ekoudou
+```
+# Accessing External variables
+
+```{python}
+min_age = 25
+yao.query("age >= @min_age")
+```
+# Combining conditions
+
+```{python}
+#age less than 18 or age greater than 65
+yao.query("age < 18 | age > 65")
+```
+
+```{python}
+#either pregnant or ex-smokers
+yao.query("is_pregnant == 'yes' | is_smoker == 'Ex-smoker'")
+```
+
+```{python}
+# pregnant and ex-smoker
+yao.query("is_pregnant == 'yes' & is_smoker == 'Ex-smoker'")
+```
+# Get unique values e.g variables names in columns
+
+```{python}
+yao.is_smoker.value_counts()
+```
+# Practice
+
+```{python}
+yao.igg_result.value_counts()
+```
+```{python}
+yao.query("igg_result == 'Positive' & sex == 'Male'")
+```
+
+# Negating conditions with the ~ operator
+
+```{python}
+# return individuals that don't meet the condition == student
+yao.query("~(occupation == 'Student')")
+```
+
+```{python}
+# Equivalent to above
+yao.query("occupation != 'student'")
+```
+
+```{python}
+yao.query("~(age < 18 | weight_kg < 30)")
+```
+
+```{python}
+yao.query("~(age > 50 | is_smoker == 'Yes')")
+```
+# NaN Values
+
+```{python}
+yao.query("is_pregnant == 'NaN'") # This doesn't work
+```
+
+```{python}
+yao.query("is_pregnant.isna()")
+```
+
+```{python}
+yao.query("is_pregnant.notna()")
+```
+# Querrying based on string patterns
+
+```{python}
+yao.occupation.value_counts()
+```
+
+```{python}
+# Values containing students of all categories
+yao.query("occupation.str.contains('Student')")
+```
+
+```{python}
+# This negates the above statement
+yao.query("~(occupation.str.contains('Student'))")
+```
+
+```{python}
+# contains students and farmer
+yao.query("occupation.str.contains('Student|Farmer')")
+```
+
+# Practice
+```{python}
+yao.symptoms.value_counts()
+```
+
+```{python}
+yao.query("symptoms.str.contains('Cough|Fever')")
+```

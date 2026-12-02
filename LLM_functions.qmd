@@ -1,0 +1,101 @@
+
+```{python}
+from openai import OpenAI
+import pandas as pd
+import numpy as np
+from local_settings import OPENAI_KEY
+```
+# Setting up the OpenAI client
+
+```{python}
+client = OpenAI(api_key=OPENAI_KEY)
+```
+# Making our first call
+
+```{python}
+response = client.chat.completions.create(model="gpt-4o-mini",messages=[{"role": "user", "content": "what is the most tourist-friendly place or city to visit in Spain"}])
+
+```
+
+```{python}
+response.choices[0].message.content
+```
+# Defining a helper function to call the model
+
+```{python}
+def llm_chat(message):
+    response = client.chat.completions.create(model="gpt-4o-mini",
+    messages=[{"role": "user", "content": message}])
+    return response.choices[0].message.content
+```
+
+```{python}
+llm_chat("Tell me why Python is an awesome language?")
+```
+# Variables as prompt inputs
+
+```{python}
+def city_rec(country):
+    prompt = f"What is the most tourist-friendly city in {country}?"
+    return llm_chat(prompt)
+city_rec_vec = np.vectorize(city_rec)
+```
+
+```{python}
+city_rec("Uganda")
+```
+
+```{python}
+country_df = pd.DataFrame({"country": ["Indonesia", "Germany", "Canada"]})
+country_df
+```
+
+```{python}
+country_df["city_rec"] = city_rec_vec(country_df["country"])
+country_df.to_csv()
+```
+# Practice Question Minute 14
+
+```{python}
+def get_local_dishes(country):
+    prompt = f"what are the most famous local dishes in {country}?"
+    return llm_chat(prompt)
+
+get_local_dishes_vect = np.vectorize(get_local_dishes)
+
+```
+
+```{python}
+country_df["Famous_dishes"] = get_local_dishes_vect(country_df["country"])
+country_df.to_csv()
+```
+
+# Automated summarry movies Dataset
+
+```{python}
+import vega_datasets as vd
+movies = vd.data.movies().head(5)
+movies
+```
+
+```{python}
+# Convert Movie details into a dict and assign to a new column
+movies["full_dict"] = movies.to_dict(orient="records")
+movies
+```
+
+```{python}
+def movie_perfomance(movie_data):
+    prompt = f"considering the following data on this movie {movie_data}, provide a one paragraph summarry of it's perfomance for my report."
+    return llm_chat(prompt)
+movie_perfomance_vect = np.vectorize(movie_perfomance)
+```
+
+```{python}
+movie_perfomance("Name: James's movie sales: 100,000 USD")
+```
+
+```{python}
+movies["LLM_Summarry"] = movie_perfomance_vect(movies["full_dict"])
+movies.to_csv("intro_to_quarto/outputs/movies_output.csv")
+```

@@ -1,0 +1,104 @@
+# Subsetting Columns in Pandas
+
+# Imports
+
+```{python}
+import pandas as pd
+```
+
+```{python}
+yao = pd.read_csv("Data/yaounde_data.csv")
+yao
+```
+
+## Selecting Columns with Square brackets
+
+```{python}
+# this code does not work
+# yao[age, sex]
+```
+
+```{python}
+yao[["age", "sex"]]
+```
+
+```{python}
+yao["age"]
+```
+
+```{python}
+yao[["age"]]
+```
+## storing data subsets
+
+```{python}
+yao_subset = yao[["age", "sex"]]
+```
+
+```{python}
+yao_subset
+```
+
+```{python}
+yao_subset = yao_subset[["age"]]
+```
+## Practice
+
+```{python}
+yao_wt_ht = yao[["weight_kg", "height_cm"]]
+yao_wt_ht
+```
+
+## Excluding columns with drop
+
+```{python}
+yao.drop(columns=["age"])
+```
+
+```{python}
+yao.drop(columns=["age", "age_category"])
+```
+## Practice
+
+```{python}
+yao_no_educonsult = yao.drop(columns= ["highest_education","consultation"])
+yao_no_educonsult
+```
+## Using filter to select columns by regex
+
+```{python}
+yao.filter(regex="^ig") # starts with Ig
+```
+
+```{python}
+yao.filter(regex="result$") #ends with result
+```
+
+## Practice
+```{python}
+yao_is = yao.filter(regex="^is_")
+yao_is
+```
+## Change column names with rename
+
+```{python}
+yao.rename(columns={"age": "patient_age", "sex": "patient_sex"})
+```
+
+## Cleaning messy column names
+```{python}
+test_df = pd.DataFrame({"good_name": range(3),
+"bad name": range(3),
+"bad*@name*2": range(3)})
+test_df
+```
+
+```{python}
+# bad names are not accessible through dox syntax
+test_df.bad name # won't work
+```
+
+```{python}
+test_df.columns.str.replace(r"[^a-zA-Z0-9]", "_", regex=True)
+test_df.columns = test_df.columns.str.replace(r"[^a-zA-Z0-9]", "_", regex=True)
+```

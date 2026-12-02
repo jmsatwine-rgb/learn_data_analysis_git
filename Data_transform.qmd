@@ -1,0 +1,87 @@
+
+```{python}
+import pandas as pd
+pd.options.mode.copy_on_write = True
+```
+# Dataset
+
+```{python}
+counties = pd.read_csv("Data/us_counties_data.csv")
+counties
+```
+
+```{python}
+area_df = counties[["county", "area_sq_miles", "pop_20"]]
+area_df
+```
+
+Creating New Variables
+```{python}
+#New Var with are in Sq Km
+area_df["area_sq_km"] = area_df["area_sq_miles"] * 2.59
+area_df
+# New Var with area in hectares
+area_df["area_hect"] = area_df["area_sq_km"] * 100
+area_df
+```
+# Practice
+
+```{python}
+area_df["area_acres"] = area_df["area_sq_miles"] * 640
+area_df
+```
+# Modifying existing variables
+
+```{python}
+area_df["area_sq_km"] = area_df["area_sq_km"].round(2)
+area_df
+```
+# Calculating with Multiple Variables
+
+
+```{python}
+area_df["pop_per_sq_km"] = (area_df["pop_20"] / area_df["area_sq_km"]).round(1)
+area_df = area_df.sort_values(by= "pop_per_sq_km", ascending=False)
+area_df
+```
+
+```{python}
+counties["foreign_born_percent"] = counties["foreign_born_num"] / counties["pop_20"] * 100
+counties = counties.sort_values(by= "foreign_born_percent", ascending= False)
+counties
+```
+# Creating Boleean Variables
+
+```{python}
+changes_df = counties[["county", "pop_change_2010_2020", "pct_emp_change_2010_2021"]]
+changes_df
+```
+
+```{python}
+changes_df["pop_increase"] = changes_df["pop_change_2010_2020"] > 0
+changes_df["emp_increase"] = change_df["pct_emp_change_2010_2021"] > 0
+changes_df
+```
+
+```{python}
+changes_df.query("pop_increase == True & emp_increase == False")
+```
+
+```{python}
+# same as above
+changes_df.query("pop_increase & ~(emp_increase)")
+```
+
+```{python}
+counties["foreign_born_pct_gt_30"] = counties["foreign_born_percent"] > 30
+counties
+```
+
+```{python}
+counties.query("foreign_born_pct_gt_30")
+```
+# Copy on write warning
+
+```{python}
+pd.options.mode.copy_on_write = True
+```

@@ -1,0 +1,127 @@
+# Imports
+
+```{python}
+import pandas as pd
+import plotly.express as px
+```
+# Data
+
+```{python}
+# Temperatures dataset
+temperatures = pd.DataFrame(
+    {
+        "country": ["Sweden", "Denmark", "Norway"],
+        "1994": [1, 2, 3],
+        "1995": [3, 4, 5],
+        "1996": [5, 6, 7],
+    }
+)
+
+# Fuels Wide dataset
+fuels_wide = pd.read_csv(
+    "https://raw.githubusercontent.com/the-graph-courses/idap_book/main/data/oil_per_capita_wide.csv"
+)
+
+# Eurostat Births Wide dataset
+euro_births_wide = pd.read_csv(
+    "https://raw.githubusercontent.com/the-graph-courses/idap_book/main/data/euro_births_wide.csv"
+)
+
+# Contracts dataset
+contracts = pd.read_csv(
+    "https://raw.githubusercontent.com/the-graph-courses/idap_book/main/data/chicago_contracts_20_23.csv"
+)
+
+# Population dataset
+population = pd.read_csv(
+    "https://raw.githubusercontent.com/the-graph-courses/idap_book/main/data/tidyr_population.csv"
+)
+
+```
+## Wide-format
+Each observational unit, occupies one row, with repeated measurements spread across multiple columns.
+## Long dataset
+In the long dataset, each observational unit is spread over multiple rows.
+
+## When to use Wide vs Long Data
+Wide : Displaying Information
+Long : Analysis or Plotting
+
+## From wide to long "melt()"
+
+```{python}
+fuels_wide
+```
+
+```{python}
+fuels_wide.melt(id_vars=["Entity", "Code"])
+```
+
+```{python}
+#Sorting to spot the difference
+fuels_wide.melt(id_vars=["Entity", "Code"]).sort_values(["Entity", "variable"])
+```
+
+```{python}
+fuels_wide.melt(id_vars=["Entity", "Code"]).sort_values(["Entity", "variable"])
+```
+
+```{python}
+fuel_long = fuels_wide.melt(id_vars=["Entity", "Code"],var_name="year", value_name="oil_consumption").sort_values(["Entity", "year"])
+```
+
+```{python}
+fuel_long["year"] = fuel_long["year"].str.replace("y_", "").astype(int)
+fuel_long
+```
+
+## Practice Question
+```{python}
+temperatures
+```
+
+```{python}
+temp_long = temperatures.melt(id_vars=("country"), var_name=("year"), value_name= ("Quantinty")).sort_values(["country", "year"])
+temp_long
+```
+# Using long format for analysis
+
+```{python}
+fuel_long
+```
+Easier to extract stats, for wide format, we would have to subset many columns
+```{python}
+# Average oil consumption per country
+fuel_long.groupby("Entity") ["oil_consumption"].mean()
+```
+Long data is easier to plot
+
+```{python}
+#Querry/Subsetting a row
+subset = fuel_long.query('Entity in ["Peru", "Iran", "China"]')
+subset
+```
+
+```{python}
+px.line(subset, x="year", y="oil_consumption", color="Entity")
+```
+## From Long to Wide with pivot()
+
+```{python}
+#number of contracts per state per year.
+contracts_summary = contracts.groupby("state")["year"].value_counts().reset_index()
+contracts_summary
+```
+
+```{python}
+contracts_summary.pivot(columns="year", index= "state", values= "count").reset_index()
+contracts_summary
+```
+
+```{python}
+contracts_summary.pivot(columns="state", index= "year", values= "count").reset_index()
+```
+
+```{python}
+temp_long.pivot(columns="year", index="country", values= "Quantinty").reset_index()
+```

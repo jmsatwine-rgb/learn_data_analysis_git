@@ -1,0 +1,59 @@
+---
+title: "My first Quarto Doc"
+author: James Atwine
+format: 
+  html:
+    embed-resources: true
+execute: 
+  echo: false
+---
+# Level 1 Header
+*italics* **embolden**
+
+## Level 2 Header
+[links](https:// thegraphcourses.org)
+
+### Level 3 Header
+
+You can also embed images
+![graph course image](images/tgc_unity.webp)
+ 
+#Displaying Tables
+
+```{python}
+import plotly.express as px
+from itables import show
+tips = px.data.tips()
+show(tips)
+```
+# Displaying plots
+
+```{python}
+px.violin(tips, x="tip", y="sex")
+```
+# Displaying Static Plots
+
+```{python}
+tips_sex = px.violin(tips, x="tip", y="sex")
+tips_sex.write_image('outputs/tip_by_sex.png')
+```
+# Displaying original dataset in static docs like pdf
+
+just tips and run
+
+
+
+
+
+```{python}
+#| eval: false
+#| echo: false
+2+2
+```
+
+```{python}
+3 * 3
+for num in [1,2,3]:
+  print(num * 2)
+4 * 4
+```

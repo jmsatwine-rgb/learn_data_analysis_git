@@ -1,0 +1,120 @@
+## Imports
+
+```{python}
+import pandas as pd
+import numpy as np
+```
+## Data
+
+```{python}
+yao = pd.read_csv("Data/yaounde_mini.csv")
+yao
+```
+## Introduce ag method
+
+```{python}
+# classical
+yao["age"].mean()
+```
+
+```{python}
+#with agg
+yao.agg(mean_age =("age", "mean")) #Turple
+```
+## Syntax
+
+```{python}
+# df.agg(summary_name = ("column_to_summarise" "summary_function"))
+```
+## Computing many stats at once using agg (not possible with classical mean or median methods)
+
+```{python}
+yao_summarry = yao.agg(mean_age=("age", "mean"), median_age= ("age", "median"))
+yao_summarry
+```
+Introducing groupby
+
+```{python}
+yao.groupby("sex").agg(mean_age=("age", "mean"), median_age= ("age", "median")).reset_index()
+```
+
+```{python}
+(
+    yao.groupby("sex")
+    .agg(mean_age=("age", "mean"), median_age=("age", "median"))
+    .reset_index()
+)
+```
+Max & Min Weight of individuals/neighborhood
+
+```{python}
+(
+    yao.groupby("neighborhood")
+    .agg(
+        Max_weight=("weight_kg", "max"), Min_weight=("weight_kg", "min"),
+        num_inds=("weight_kg", "size"))
+)
+```
+
+```{python}
+yao.groupby("sex").agg(
+    min_height=("height_cm", "min"),
+    max_height=("height_cm", "max"),
+    num_individuals=("height_cm", "size"),
+)
+```
+Nested groupings i.e grouping for neighborhood and sex before summarry stats.
+
+```{python}
+yao.groupby(["sex", "neighborhood"]).agg(
+    min_height=("height_cm", "min"),
+    max_height=("height_cm", "max"),
+    num_individuals=("height_cm", "size"),
+).reset_index()
+```
+##NaN values in agg
+
+```{python}
+# This drops some NaN values
+yao.groupby("is_smoker").agg(weight_mean= ("weight_kg", "mean"))
+```
+
+```{python}
+# This fixes it
+yao.groupby("is_smoker", dropna=False).agg(weight_mean= ("weight_kg", "mean"), count=("weight_kg", "size"))
+```
+## Custom Stats with Lambda function
+
+```{python}
+#classical funcs without lambda
+def range_func(x):
+    return max(x)-min(x)
+
+range_func([3, 5, 9, 13])
+```
+
+```{python}
+range_func = lambda x: max(x)-min(x)
+range_func([3, 5, 9, 13])
+```
+Range of Weights per neighborhood
+
+```{python}
+yao.groupby("neighborhood").agg(weight_range=("weight_kg", range_func))
+```
+
+```{python}
+yao.groupby("neighborhood").agg(weight_range=("weight_kg", lambda x: max(x) - min(x)))
+```
+coefficient of variation: (std/mean) * 100
+
+```{python}
+yao.groupby("neighborhood").agg(cov=("weight_kg", (lambda x: x.std() / x.mean() * 100)))
+```
+## Practice Question
+
+```{python}
+yao.groupby("neighborhood").agg(
+    IQR=("age", lambda x: x.quantile(0.75) - x.quantile(0.25))
+)
+```

@@ -1,0 +1,105 @@
+{
+  "cells": [
+    {
+      "cell_type": "raw",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"My first Quarto Doc\"\n",
+        "author: James Atwine\n",
+        "format: \n",
+        "  html:\n",
+        "    embed-resources: true\n",
+        "execute: \n",
+        "  echo: false\n",
+        "---"
+      ],
+      "id": "c5ca10bb"
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Level 1 Header\n",
+        "*italics* **embolden**\n",
+        "\n",
+        "## Level 2 Header\n",
+        "[links](https:// thegraphcourses.org)\n",
+        "\n",
+        "### Level 3 Header\n",
+        "\n",
+        "You can also embed images\n",
+        "![graph course image](images/tgc_unity.webp)\n",
+        " \n",
+        "#Displaying Tables"
+      ],
+      "id": "521a0162"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import plotly.express as px\n",
+        "from itables import show\n",
+        "tips = px.data.tips()\n",
+        "show(tips)"
+      ],
+      "id": "7fa5127f",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Displaying plots"
+      ],
+      "id": "b2bdf5df"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "px.violin(tips, x=\"tip\", y=\"sex\")"
+      ],
+      "id": "3cf6c2c6",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "#| echo: false\n",
+        "2+2"
+      ],
+      "id": "9913d629",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "3 * 3\n",
+        "for num in [1,2,3]:\n",
+        "  print(num * 2)\n",
+        "4 * 4"
+      ],
+      "id": "a6c1805e",
+      "execution_count": null,
+      "outputs": []
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\hp\\Desktop\\python_graph\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
