@@ -1,0 +1,34 @@
+---
+title: "INDIA TB PATHWAYS ANALYSIS"
+format: 
+  html:
+    embed-resources: true
+author: "JAMES ATWINE"
+execute: 
+  echo: false
+---
+# Workshop Solutions
+
+## Imports
+
+```{python}
+import pandas as pd
+import plotly.express as px
+from itables import show
+
+```
+
+Dataset Loading
+
+```{python}
+tb = pd.read_csv("india_tb_data.csv")
+tb
+show(tb)
+```
+
+
+![Map of Tamil Nadu](images/tndistrict_1.png)
+
+```{python}
+px.violin(tb, x= "bmi", y= "Sex")
+```

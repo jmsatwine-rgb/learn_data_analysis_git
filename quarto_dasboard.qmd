@@ -1,0 +1,87 @@
+---
+title: "Gapminder 2007"
+format: dashboard
+---
+
+```{python}
+import plotly.express as px
+
+p = px.line(y=[1, 2, 3])
+
+```
+# Layouts
+
+## Row1 {height="30%"}
+
+### Column 1 {width="20%"}
+```{python}
+p
+```
+
+### Column 2 {width="80%"}
+
+```{python}
+p
+```
+## Row2 {height= "70%"}
+```{python}
+p
+```
+# Tabsets 
+## Row1 {height="30%"}
+
+### Column 1 {.tabset width="20%"}
+#### Tab 1
+```{python}
+p
+```
+#### Tab 2
+
+Hello world 
+
+### Column 2 {width="80%"}
+
+```{python}
+p
+```
+## Row2 {.tabset height="70%"}
+### Tab 0
+```{python}
+p
+```
+### Tab 01
+
+Hello world
+
+# Value boxes
+
+```{python}
+tips= px.data.tips()
+num_cols = tips.shape[1]
+num_rows = tips.shape[0]
+```
+
+## {height="20%"}
+
+::: {.valuebox title="Number of Columns" color="primary" icon="heart"}
+`{python} num_cols`
+
+Few columns
+:::
+
+::: {.valuebox title="Number of Rows" color="secondary" icon="arrow-down"}
+`{python} num_rows`
+
+Many Columns
+:::
+
+:::{.valuebox title="Medium Number" color="#5ba3b6" icon="bar-chart"}
+1
+:::
+
+##
+
+
+```{python}
+p
+```
